@@ -32,9 +32,31 @@ app.get("/products", (req, res) => {
     if (err) throw err;
 
     res.json(results);
-    console.log(results);
   });
 });
 
-const PORT = 3000;
+app.get("/schema", (req, res) => {
+  db.query("DESCRIBE products", (err, results) => {
+    if (err) throw err;
+
+    res.json(results);
+  });
+});
+
+app.get("/products/:productId", (req, res) => {
+  let productId = req.params.productId;
+
+  db.query(
+    "SELECT * FROM products WHERE id = ?",
+    [productId],
+    (err, results) => {
+      if (err) throw err;
+
+      res.json(results);
+      console.log(results[0]);
+    }
+  );
+});
+
+const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
